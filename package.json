@@ -1,0 +1,28 @@
+{
+  "name": "slipways-erp",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.33.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "pnpm --filter @slipways/api start:dev",
+    "dev:web": "pnpm --filter @slipways/web dev",
+    "build": "pnpm --filter @slipways/api build && pnpm --filter @slipways/web build",
+    "build:api": "pnpm --filter @slipways/api build",
+    "build:web": "pnpm --filter @slipways/web build",
+    "typecheck": "pnpm --filter @slipways/api typecheck && pnpm --filter @slipways/web typecheck",
+    "lint": "pnpm --filter @slipways/api lint && pnpm --filter @slipways/web lint",
+    "test:api": "pnpm --filter @slipways/api test",
+    "test:api:e2e": "pnpm --filter @slipways/api test:e2e",
+    "test:web:e2e": "pnpm --filter @slipways/web test:e2e",
+    "migrate:up": "pnpm --filter @slipways/api migrate:up",
+    "migrate:down": "pnpm --filter @slipways/api migrate:down",
+    "seed": "pnpm --filter @slipways/api seed",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test:api && pnpm test:api:e2e && pnpm build"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3"
+  }
+}
